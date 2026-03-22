@@ -1,0 +1,1150 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Para Ti, Amiga 🌻</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&family=Lora:ital,wght@0,400;1,400;1,600&family=Sacramento&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      :root {
+        --gold: #f5c518;
+        --amber: #e8a500;
+        --deep: #c47b00;
+        --brown: #3d2000;
+        --green: #3a6b2e;
+        --green2: #58a844;
+      }
+
+      html {
+        font-size: 16px;
+      }
+
+      body {
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: radial-gradient(
+          ellipse at 50% 20%,
+          #1e0d00 0%,
+          #080200 100%
+        );
+        font-family: "Lora", serif;
+        padding: clamp(12px, 4vw, 32px) clamp(10px, 4vw, 20px);
+        overflow-x: hidden;
+      }
+
+      /* ── PARTICLES ── */
+      .particles {
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        z-index: 0;
+        overflow: hidden;
+      }
+      .particle {
+        position: absolute;
+        top: -40px;
+        animation: pfall linear infinite;
+        opacity: 0;
+        user-select: none;
+      }
+      @keyframes pfall {
+        0% {
+          transform: translateY(0) rotate(0deg) scale(0.7);
+          opacity: 0;
+        }
+        6% {
+          opacity: 0.7;
+        }
+        92% {
+          opacity: 0.25;
+        }
+        100% {
+          transform: translateY(112vh) rotate(600deg) scale(1.2);
+          opacity: 0;
+        }
+      }
+
+      /* ── GOLD DUST ── */
+      .dust {
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        z-index: 0;
+        overflow: hidden;
+      }
+      .mote {
+        position: absolute;
+        border-radius: 50%;
+        background: radial-gradient(circle, #ffe066, #f5a800);
+        animation: mfloat var(--d, 8s) var(--dl, 0s) ease-in-out infinite;
+        opacity: 0;
+      }
+      @keyframes mfloat {
+        0% {
+          transform: translateY(100vh) scale(0);
+          opacity: 0;
+        }
+        12% {
+          opacity: 0.85;
+        }
+        88% {
+          opacity: 0.2;
+        }
+        100% {
+          transform: translateY(-8vh) scale(1.8);
+          opacity: 0;
+        }
+      }
+
+      /* ── SCENE ── */
+      .scene {
+        position: relative;
+        z-index: 10;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        width: 100%;
+        max-width: 520px;
+      }
+
+      /* ── BOUQUET ── */
+      .bouquet {
+        width: 100%;
+        max-width: 480px;
+        margin-bottom: clamp(-20px, -4vw, -32px);
+        animation: bouqIn 1.6s cubic-bezier(0.16, 1, 0.3, 1) both;
+        z-index: 20;
+        position: relative;
+      }
+      @keyframes bouqIn {
+        from {
+          opacity: 0;
+          transform: translateY(-36px) scale(0.92);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0) scale(1);
+        }
+      }
+      .bouquet svg {
+        width: 100%;
+        height: auto;
+        display: block;
+        filter: drop-shadow(0 10px 28px rgba(0, 0, 0, 0.45));
+      }
+
+      /* flower sway — transform-box lets rotate work around bottom-center */
+      .fsway {
+        animation: sway var(--sw, 3s) ease-in-out var(--sd, 0s) infinite;
+        transform-box: fill-box;
+        transform-origin: bottom center;
+      }
+      @keyframes sway {
+        0%,
+        100% {
+          transform: rotate(var(--r1, -4deg));
+        }
+        50% {
+          transform: rotate(var(--r2, 4deg));
+        }
+      }
+
+      /* ── GREETING CARD ── */
+      .gcard {
+        position: relative;
+        z-index: 15;
+        width: min(390px, 92%);
+        background: linear-gradient(
+          158deg,
+          #fffef5 0%,
+          #fff8d0 55%,
+          #ffeea0 100%
+        );
+        border-radius: clamp(14px, 3.5vw, 22px);
+        padding: clamp(24px, 6vw, 42px) clamp(18px, 5.5vw, 38px)
+          clamp(22px, 5vw, 36px);
+        box-shadow:
+          0 0 0 1.5px var(--amber),
+          0 0 0 5px rgba(245, 197, 24, 0.12),
+          0 24px 64px rgba(0, 0, 0, 0.55),
+          inset 0 1px 0 rgba(255, 255, 255, 0.92);
+        animation: cardIn 1.6s 0.35s cubic-bezier(0.16, 1, 0.3, 1) both;
+        overflow: hidden;
+        text-align: center;
+      }
+      @keyframes cardIn {
+        from {
+          opacity: 0;
+          transform: translateY(28px) scale(0.95);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0) scale(1);
+        }
+      }
+      /* lace inner border */
+      .gcard::before {
+        content: "";
+        position: absolute;
+        inset: clamp(7px, 1.8vw, 13px);
+        border: 1px dashed rgba(210, 150, 0, 0.25);
+        border-radius: clamp(8px, 2vw, 14px);
+        pointer-events: none;
+      }
+
+      /* corner ornaments */
+      .orn {
+        position: absolute;
+        font-size: clamp(0.75rem, 2.2vw, 1rem);
+        opacity: 0.28;
+        animation: ornP 3s ease-in-out infinite;
+      }
+      .orn.tl {
+        top: clamp(10px, 2.5vw, 16px);
+        left: clamp(10px, 2.5vw, 16px);
+      }
+      .orn.tr {
+        top: clamp(10px, 2.5vw, 16px);
+        right: clamp(10px, 2.5vw, 16px);
+        transform: scaleX(-1);
+      }
+      .orn.bl {
+        bottom: clamp(10px, 2.5vw, 16px);
+        left: clamp(10px, 2.5vw, 16px);
+        transform: scaleY(-1);
+      }
+      .orn.br {
+        bottom: clamp(10px, 2.5vw, 16px);
+        right: clamp(10px, 2.5vw, 16px);
+        transform: scale(-1);
+      }
+      @keyframes ornP {
+        0%,
+        100% {
+          opacity: 0.16;
+        }
+        50% {
+          opacity: 0.4;
+        }
+      }
+
+      /* typography */
+      .tag {
+        font-family: "Sacramento", cursive;
+        font-size: clamp(0.95rem, 3.5vw, 1.3rem);
+        color: var(--amber);
+        letter-spacing: 1px;
+        animation: fadeUp 1s 1.05s both;
+      }
+      .title {
+        font-family: "Playfair Display", serif;
+        font-size: clamp(1.55rem, 6vw, 2.5rem);
+        color: var(--brown);
+        line-height: 1.18;
+        margin: clamp(5px, 1.8vw, 10px) 0 clamp(3px, 1.2vw, 7px);
+        animation: fadeUp 1s 1.2s both;
+      }
+      .title em {
+        font-style: italic;
+        color: var(--deep);
+      }
+
+      .divider {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin: clamp(9px, 2.8vw, 16px) auto;
+        max-width: min(260px, 80%);
+        animation: fadeUp 1s 1.35s both;
+      }
+      .divider::before,
+      .divider::after {
+        content: "";
+        flex: 1;
+        height: 1px;
+        background: linear-gradient(
+          to right,
+          transparent,
+          var(--amber),
+          transparent
+        );
+      }
+      .divider span {
+        font-size: clamp(0.82rem, 2.2vw, 1rem);
+      }
+
+      .msg {
+        font-size: clamp(0.84rem, 2.5vw, 1.05rem);
+        line-height: 1.95;
+        color: #5a3510;
+        font-style: italic;
+        animation: fadeUp 1s 1.5s both;
+      }
+      .sig {
+        margin-top: clamp(12px, 3vw, 22px);
+        font-family: "Sacramento", cursive;
+        font-size: clamp(1.1rem, 4vw, 1.6rem);
+        color: var(--deep);
+        animation: fadeUp 1s 1.65s both;
+      }
+
+      .row {
+        margin-top: clamp(12px, 3vw, 22px);
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: clamp(2px, 1vw, 5px);
+        animation: fadeUp 1s 1.8s both;
+      }
+      .row span {
+        font-size: clamp(0.95rem, 3vw, 1.45rem);
+        display: inline-block;
+        animation: sway var(--s, 3s) ease-in-out var(--d, 0s) infinite;
+        transform-origin: bottom;
+      }
+
+      @keyframes fadeUp {
+        from {
+          opacity: 0;
+          transform: translateY(12px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="particles" id="particles"></div>
+    <div class="dust" id="dust"></div>
+
+    <div class="scene">
+      <!-- ══════════ BOUQUET ══════════ -->
+      <div class="bouquet">
+        <svg
+          viewBox="0 0 480 310"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <!-- ── WRAPPING PAPER ── -->
+          <path
+            d="M142 308 L200 158 L280 158 L338 308 Z"
+            fill="#d4960f"
+            opacity=".95"
+          />
+          <!-- left light fold -->
+          <path
+            d="M142 308 L200 158 L216 158 L168 308 Z"
+            fill="#f0b820"
+            opacity=".65"
+          />
+          <!-- right dark fold -->
+          <path
+            d="M312 158 L338 308 L314 308 L292 158 Z"
+            fill="#a06e00"
+            opacity=".5"
+          />
+          <!-- top ruffle -->
+          <path
+            d="M196 160 Q207 146 218 160 Q228 146 240 160 Q252 146 262 160 Q273 146 284 160 L284 160 L196 160 Z"
+            fill="#f5c518"
+            opacity=".88"
+          />
+          <!-- ribbon bow -->
+          <path
+            d="M200 218 Q240 205 280 218"
+            stroke="#ffe066"
+            stroke-width="3"
+            fill="none"
+            opacity=".8"
+          />
+          <path
+            d="M222 216 Q200 197 206 213 Q209 222 222 216 Z"
+            fill="#ffe066"
+            opacity=".85"
+          />
+          <path
+            d="M258 216 Q280 197 274 213 Q271 222 258 216 Z"
+            fill="#ffe066"
+            opacity=".85"
+          />
+          <circle cx="240" cy="216" r="5" fill="#f5a800" />
+          <!-- dots -->
+          <circle cx="174" cy="238" r="3.5" fill="#f5c518" opacity=".32" />
+          <circle cx="184" cy="268" r="2.8" fill="#f5c518" opacity=".28" />
+          <circle cx="157" cy="282" r="3" fill="#f5c518" opacity=".26" />
+          <circle cx="308" cy="243" r="3.5" fill="#f5c518" opacity=".3" />
+          <circle cx="298" cy="272" r="2.8" fill="#f5c518" opacity=".26" />
+          <circle cx="318" cy="288" r="3" fill="#f5c518" opacity=".28" />
+          <circle cx="240" cy="248" r="2.5" fill="#f5c518" opacity=".2" />
+          <circle cx="224" cy="276" r="2" fill="#f5c518" opacity=".18" />
+
+          <!-- ── STEMS ── -->
+          <line
+            x1="240"
+            y1="160"
+            x2="240"
+            y2="75"
+            stroke="#3a6b2e"
+            stroke-width="4"
+            stroke-linecap="round"
+          />
+          <line
+            x1="216"
+            y1="160"
+            x2="194"
+            y2="56"
+            stroke="#3a6b2e"
+            stroke-width="3.5"
+            stroke-linecap="round"
+          />
+          <line
+            x1="264"
+            y1="160"
+            x2="286"
+            y2="56"
+            stroke="#3a6b2e"
+            stroke-width="3.5"
+            stroke-linecap="round"
+          />
+          <line
+            x1="206"
+            y1="160"
+            x2="170"
+            y2="92"
+            stroke="#3a6b2e"
+            stroke-width="3"
+            stroke-linecap="round"
+          />
+          <line
+            x1="274"
+            y1="160"
+            x2="310"
+            y2="92"
+            stroke="#3a6b2e"
+            stroke-width="3"
+            stroke-linecap="round"
+          />
+          <line
+            x1="199"
+            y1="160"
+            x2="146"
+            y2="104"
+            stroke="#3a6b2e"
+            stroke-width="2.5"
+            stroke-linecap="round"
+          />
+          <line
+            x1="281"
+            y1="160"
+            x2="334"
+            y2="104"
+            stroke="#3a6b2e"
+            stroke-width="2.5"
+            stroke-linecap="round"
+          />
+          <line
+            x1="201"
+            y1="160"
+            x2="166"
+            y2="132"
+            stroke="#58a844"
+            stroke-width="2"
+            stroke-linecap="round"
+          />
+          <line
+            x1="279"
+            y1="160"
+            x2="314"
+            y2="132"
+            stroke="#58a844"
+            stroke-width="2"
+            stroke-linecap="round"
+          />
+
+          <!-- ── LEAVES ── -->
+          <ellipse
+            cx="182"
+            cy="116"
+            rx="14"
+            ry="6.5"
+            fill="#58a844"
+            transform="rotate(-40 182 116)"
+            opacity=".9"
+          />
+          <ellipse
+            cx="298"
+            cy="116"
+            rx="14"
+            ry="6.5"
+            fill="#58a844"
+            transform="rotate(40 298 116)"
+            opacity=".9"
+          />
+          <ellipse
+            cx="160"
+            cy="138"
+            rx="11"
+            ry="5.5"
+            fill="#3a6b2e"
+            transform="rotate(-50 160 138)"
+            opacity=".85"
+          />
+          <ellipse
+            cx="320"
+            cy="138"
+            rx="11"
+            ry="5.5"
+            fill="#3a6b2e"
+            transform="rotate(50 320 138)"
+            opacity=".85"
+          />
+          <ellipse
+            cx="208"
+            cy="126"
+            rx="10"
+            ry="5"
+            fill="#58a844"
+            transform="rotate(-20 208 126)"
+            opacity=".8"
+          />
+          <ellipse
+            cx="272"
+            cy="126"
+            rx="10"
+            ry="5"
+            fill="#58a844"
+            transform="rotate(20 272 126)"
+            opacity=".8"
+          />
+
+          <!-- ── FLOWERS ── -->
+
+          <!-- CENTER — biggest -->
+          <g
+            class="fsway"
+            style="--sw: 3.5s; --sd: 0.1s; --r1: -4deg; --r2: 5deg"
+          >
+            <g transform="translate(240,63)">
+              <ellipse cx="0" cy="-22" rx="9" ry="18" fill="#ffe500" />
+              <ellipse
+                cx="0"
+                cy="-22"
+                rx="9"
+                ry="18"
+                fill="#f9d100"
+                transform="rotate(30)"
+              />
+              <ellipse
+                cx="0"
+                cy="-22"
+                rx="9"
+                ry="18"
+                fill="#e8a800"
+                transform="rotate(60)"
+              />
+              <ellipse
+                cx="0"
+                cy="-22"
+                rx="9"
+                ry="18"
+                fill="#ffe500"
+                transform="rotate(90)"
+              />
+              <ellipse
+                cx="0"
+                cy="-22"
+                rx="9"
+                ry="18"
+                fill="#f9d100"
+                transform="rotate(120)"
+              />
+              <ellipse
+                cx="0"
+                cy="-22"
+                rx="9"
+                ry="18"
+                fill="#e8a800"
+                transform="rotate(150)"
+              />
+              <ellipse
+                cx="0"
+                cy="-22"
+                rx="9"
+                ry="18"
+                fill="#ffe500"
+                transform="rotate(180)"
+              />
+              <ellipse
+                cx="0"
+                cy="-22"
+                rx="9"
+                ry="18"
+                fill="#f9d100"
+                transform="rotate(210)"
+              />
+              <ellipse
+                cx="0"
+                cy="-22"
+                rx="9"
+                ry="18"
+                fill="#e8a800"
+                transform="rotate(240)"
+              />
+              <ellipse
+                cx="0"
+                cy="-22"
+                rx="9"
+                ry="18"
+                fill="#ffe500"
+                transform="rotate(270)"
+              />
+              <ellipse
+                cx="0"
+                cy="-22"
+                rx="9"
+                ry="18"
+                fill="#f9d100"
+                transform="rotate(300)"
+              />
+              <ellipse
+                cx="0"
+                cy="-22"
+                rx="9"
+                ry="18"
+                fill="#e8a800"
+                transform="rotate(330)"
+              />
+              <circle r="19" fill="#7a4510" />
+              <circle r="13" fill="#552e07" />
+              <circle cx="0" cy="-5" r="2.4" fill="#9a6820" />
+              <circle cx="4" cy="-2" r="2.4" fill="#8a5818" />
+              <circle cx="4" cy=" 3" r="2.4" fill="#9a6820" />
+              <circle cx="0" cy=" 6" r="2.4" fill="#8a5818" />
+              <circle cx="-4" cy=" 3" r="2.4" fill="#9a6820" />
+              <circle cx="-4" cy="-2" r="2.4" fill="#8a5818" />
+              <circle cx="0" cy=" 0" r="2.6" fill="#b07828" />
+            </g>
+          </g>
+
+          <!-- LEFT TALL -->
+          <g
+            class="fsway"
+            style="--sw: 3.2s; --sd: 0s; --r1: -5deg; --r2: 4deg"
+          >
+            <g transform="translate(194,44)">
+              <ellipse cx="0" cy="-18" rx="7.5" ry="14" fill="#f9d100" />
+              <ellipse
+                cx="0"
+                cy="-18"
+                rx="7.5"
+                ry="14"
+                fill="#f5c518"
+                transform="rotate(45)"
+              />
+              <ellipse
+                cx="0"
+                cy="-18"
+                rx="7.5"
+                ry="14"
+                fill="#e8a800"
+                transform="rotate(90)"
+              />
+              <ellipse
+                cx="0"
+                cy="-18"
+                rx="7.5"
+                ry="14"
+                fill="#f9d100"
+                transform="rotate(135)"
+              />
+              <ellipse
+                cx="0"
+                cy="-18"
+                rx="7.5"
+                ry="14"
+                fill="#f5c518"
+                transform="rotate(180)"
+              />
+              <ellipse
+                cx="0"
+                cy="-18"
+                rx="7.5"
+                ry="14"
+                fill="#e8a800"
+                transform="rotate(225)"
+              />
+              <ellipse
+                cx="0"
+                cy="-18"
+                rx="7.5"
+                ry="14"
+                fill="#f9d100"
+                transform="rotate(270)"
+              />
+              <ellipse
+                cx="0"
+                cy="-18"
+                rx="7.5"
+                ry="14"
+                fill="#f5c518"
+                transform="rotate(315)"
+              />
+              <circle r="14" fill="#6b3a08" />
+              <circle r="9" fill="#4d2806" />
+              <circle cx="0" cy="-3" r="1.9" fill="#9a6820" />
+              <circle cx="3" cy=" 2" r="1.9" fill="#8a5818" />
+              <circle cx="-3" cy=" 2" r="1.9" fill="#9a6820" />
+              <circle cx="0" cy=" 5" r="1.9" fill="#8a5818" />
+            </g>
+          </g>
+
+          <!-- RIGHT TALL -->
+          <g
+            class="fsway"
+            style="--sw: 2.9s; --sd: 0.6s; --r1: -4deg; --r2: 5deg"
+          >
+            <g transform="translate(286,44)">
+              <ellipse cx="0" cy="-18" rx="7.5" ry="14" fill="#ffe500" />
+              <ellipse
+                cx="0"
+                cy="-18"
+                rx="7.5"
+                ry="14"
+                fill="#f5c518"
+                transform="rotate(45)"
+              />
+              <ellipse
+                cx="0"
+                cy="-18"
+                rx="7.5"
+                ry="14"
+                fill="#dda000"
+                transform="rotate(90)"
+              />
+              <ellipse
+                cx="0"
+                cy="-18"
+                rx="7.5"
+                ry="14"
+                fill="#ffe500"
+                transform="rotate(135)"
+              />
+              <ellipse
+                cx="0"
+                cy="-18"
+                rx="7.5"
+                ry="14"
+                fill="#f5c518"
+                transform="rotate(180)"
+              />
+              <ellipse
+                cx="0"
+                cy="-18"
+                rx="7.5"
+                ry="14"
+                fill="#dda000"
+                transform="rotate(225)"
+              />
+              <ellipse
+                cx="0"
+                cy="-18"
+                rx="7.5"
+                ry="14"
+                fill="#ffe500"
+                transform="rotate(270)"
+              />
+              <ellipse
+                cx="0"
+                cy="-18"
+                rx="7.5"
+                ry="14"
+                fill="#f5c518"
+                transform="rotate(315)"
+              />
+              <circle r="14" fill="#6b3a08" />
+              <circle r="9" fill="#4d2806" />
+              <circle cx="0" cy="-3" r="1.9" fill="#9a6820" />
+              <circle cx="3" cy=" 2" r="1.9" fill="#8a5818" />
+              <circle cx="-3" cy=" 2" r="1.9" fill="#9a6820" />
+              <circle cx="0" cy=" 5" r="1.9" fill="#8a5818" />
+            </g>
+          </g>
+
+          <!-- LEFT MID -->
+          <g
+            class="fsway"
+            style="--sw: 2.7s; --sd: 0.3s; --r1: -6deg; --r2: 3deg"
+          >
+            <g transform="translate(170,80)">
+              <ellipse cx="0" cy="-15" rx="6" ry="11" fill="#ffdc00" />
+              <ellipse
+                cx="0"
+                cy="-15"
+                rx="6"
+                ry="11"
+                fill="#f5c518"
+                transform="rotate(60)"
+              />
+              <ellipse
+                cx="0"
+                cy="-15"
+                rx="6"
+                ry="11"
+                fill="#e8a500"
+                transform="rotate(120)"
+              />
+              <ellipse
+                cx="0"
+                cy="-15"
+                rx="6"
+                ry="11"
+                fill="#ffdc00"
+                transform="rotate(180)"
+              />
+              <ellipse
+                cx="0"
+                cy="-15"
+                rx="6"
+                ry="11"
+                fill="#f5c518"
+                transform="rotate(240)"
+              />
+              <ellipse
+                cx="0"
+                cy="-15"
+                rx="6"
+                ry="11"
+                fill="#e8a500"
+                transform="rotate(300)"
+              />
+              <circle r="11" fill="#5d3208" />
+              <circle r="7" fill="#3e2005" />
+            </g>
+          </g>
+
+          <!-- RIGHT MID -->
+          <g
+            class="fsway"
+            style="--sw: 3.1s; --sd: 0.5s; --r1: -3deg; --r2: 6deg"
+          >
+            <g transform="translate(310,80)">
+              <ellipse cx="0" cy="-15" rx="6" ry="11" fill="#f9d100" />
+              <ellipse
+                cx="0"
+                cy="-15"
+                rx="6"
+                ry="11"
+                fill="#f5c518"
+                transform="rotate(60)"
+              />
+              <ellipse
+                cx="0"
+                cy="-15"
+                rx="6"
+                ry="11"
+                fill="#dda000"
+                transform="rotate(120)"
+              />
+              <ellipse
+                cx="0"
+                cy="-15"
+                rx="6"
+                ry="11"
+                fill="#f9d100"
+                transform="rotate(180)"
+              />
+              <ellipse
+                cx="0"
+                cy="-15"
+                rx="6"
+                ry="11"
+                fill="#f5c518"
+                transform="rotate(240)"
+              />
+              <ellipse
+                cx="0"
+                cy="-15"
+                rx="6"
+                ry="11"
+                fill="#dda000"
+                transform="rotate(300)"
+              />
+              <circle r="11" fill="#5d3208" />
+              <circle r="7" fill="#3e2005" />
+            </g>
+          </g>
+
+          <!-- FAR LEFT -->
+          <g
+            class="fsway"
+            style="--sw: 3.3s; --sd: 0.8s; --r1: -7deg; --r2: 2deg"
+          >
+            <g transform="translate(146,93)">
+              <ellipse cx="0" cy="-12" rx="4.5" ry="9" fill="#ffe500" />
+              <ellipse
+                cx="0"
+                cy="-12"
+                rx="4.5"
+                ry="9"
+                fill="#f5c518"
+                transform="rotate(60)"
+              />
+              <ellipse
+                cx="0"
+                cy="-12"
+                rx="4.5"
+                ry="9"
+                fill="#e8a500"
+                transform="rotate(120)"
+              />
+              <ellipse
+                cx="0"
+                cy="-12"
+                rx="4.5"
+                ry="9"
+                fill="#ffe500"
+                transform="rotate(180)"
+              />
+              <ellipse
+                cx="0"
+                cy="-12"
+                rx="4.5"
+                ry="9"
+                fill="#f5c518"
+                transform="rotate(240)"
+              />
+              <ellipse
+                cx="0"
+                cy="-12"
+                rx="4.5"
+                ry="9"
+                fill="#e8a500"
+                transform="rotate(300)"
+              />
+              <circle r="8.5" fill="#5d3208" />
+              <circle r="5" fill="#3e2005" />
+            </g>
+          </g>
+
+          <!-- FAR RIGHT -->
+          <g
+            class="fsway"
+            style="--sw: 2.8s; --sd: 1s; --r1: -2deg; --r2: 7deg"
+          >
+            <g transform="translate(334,93)">
+              <ellipse cx="0" cy="-12" rx="4.5" ry="9" fill="#f9d100" />
+              <ellipse
+                cx="0"
+                cy="-12"
+                rx="4.5"
+                ry="9"
+                fill="#f5c518"
+                transform="rotate(60)"
+              />
+              <ellipse
+                cx="0"
+                cy="-12"
+                rx="4.5"
+                ry="9"
+                fill="#dda000"
+                transform="rotate(120)"
+              />
+              <ellipse
+                cx="0"
+                cy="-12"
+                rx="4.5"
+                ry="9"
+                fill="#f9d100"
+                transform="rotate(180)"
+              />
+              <ellipse
+                cx="0"
+                cy="-12"
+                rx="4.5"
+                ry="9"
+                fill="#f5c518"
+                transform="rotate(240)"
+              />
+              <ellipse
+                cx="0"
+                cy="-12"
+                rx="4.5"
+                ry="9"
+                fill="#dda000"
+                transform="rotate(300)"
+              />
+              <circle r="8.5" fill="#5d3208" />
+              <circle r="5" fill="#3e2005" />
+            </g>
+          </g>
+
+          <!-- TINY LEFT -->
+          <g
+            class="fsway"
+            style="--sw: 2.5s; --sd: 1.2s; --r1: -8deg; --r2: 2deg"
+          >
+            <g transform="translate(166,122)">
+              <ellipse cx="0" cy="-10" rx="3.5" ry="7.5" fill="#ffe066" />
+              <ellipse
+                cx="0"
+                cy="-10"
+                rx="3.5"
+                ry="7.5"
+                fill="#f5c518"
+                transform="rotate(72)"
+              />
+              <ellipse
+                cx="0"
+                cy="-10"
+                rx="3.5"
+                ry="7.5"
+                fill="#e8a500"
+                transform="rotate(144)"
+              />
+              <ellipse
+                cx="0"
+                cy="-10"
+                rx="3.5"
+                ry="7.5"
+                fill="#ffe066"
+                transform="rotate(216)"
+              />
+              <ellipse
+                cx="0"
+                cy="-10"
+                rx="3.5"
+                ry="7.5"
+                fill="#f5c518"
+                transform="rotate(288)"
+              />
+              <circle r="7" fill="#4d2806" />
+              <circle r="4" fill="#2e1803" />
+            </g>
+          </g>
+
+          <!-- TINY RIGHT -->
+          <g
+            class="fsway"
+            style="--sw: 3s; --sd: 0.4s; --r1: -2deg; --r2: 8deg"
+          >
+            <g transform="translate(314,122)">
+              <ellipse cx="0" cy="-10" rx="3.5" ry="7.5" fill="#f9d100" />
+              <ellipse
+                cx="0"
+                cy="-10"
+                rx="3.5"
+                ry="7.5"
+                fill="#f5c518"
+                transform="rotate(72)"
+              />
+              <ellipse
+                cx="0"
+                cy="-10"
+                rx="3.5"
+                ry="7.5"
+                fill="#dda000"
+                transform="rotate(144)"
+              />
+              <ellipse
+                cx="0"
+                cy="-10"
+                rx="3.5"
+                ry="7.5"
+                fill="#f9d100"
+                transform="rotate(216)"
+              />
+              <ellipse
+                cx="0"
+                cy="-10"
+                rx="3.5"
+                ry="7.5"
+                fill="#f5c518"
+                transform="rotate(288)"
+              />
+              <circle r="7" fill="#4d2806" />
+              <circle r="4" fill="#2e1803" />
+            </g>
+          </g>
+
+          <!-- accent buds -->
+          <circle cx="154" cy="158" r="6" fill="#f5c518" opacity=".65" />
+          <circle cx="152" cy="158" r="3" fill="#e8a500" opacity=".9" />
+          <circle cx="326" cy="158" r="6" fill="#f5c518" opacity=".65" />
+          <circle cx="328" cy="158" r="3" fill="#e8a500" opacity=".9" />
+        </svg>
+      </div>
+      <div class="gcard">
+        <span class="orn tl">🌿</span>
+        <span class="orn tr">🌿</span>
+        <span class="orn bl">✦</span>
+        <span class="orn br">✦</span>
+
+        <p class="tag">✦ Por este dia especial ✦</p>
+
+        <h1 class="title">Para Ti,<br /><em>Amiga</em></h1>
+
+        <div class="divider"><span>🌻</span></div>
+
+        <p class="msg">
+          Eres de esas personas que hacen<br />
+          que todo brille con solo estar cerca.<br />
+          Tu amistad es el regalo más bonito<br />
+          que la vida me ha dado. 💛<br />
+          Gracias por estar siempre.
+        </p>
+
+        <p class="sig">Con todo mi cariño 🌻</p>
+
+        <div class="row">
+          <span style="--s: 2.6s; --d: 0s">🌻</span>
+          <span style="--s: 3.1s; --d: 0.2s">🌼</span>
+          <span style="--s: 2.8s; --d: 0.1s">🌻</span>
+          <span style="--s: 3.3s; --d: 0.4s">🌼</span>
+          <span style="--s: 2.5s; --d: 0.3s">🌻</span>
+          <span style="--s: 3s; --d: 0.5s">🌼</span>
+          <span style="--s: 2.7s; --d: 0.2s">🌻</span>
+        </div>
+      </div>
+    </div>
+    <!-- /scene -->
+
+    <script>
+      // petals rain
+      const pe = document.getElementById("particles");
+      ["🌸", "🌼", "✨", "💛", "⭐", "🌻", "🍃"].forEach((e) => {
+        for (let j = 0; j < 5; j++) {
+          const p = document.createElement("div");
+          p.className = "particle";
+          p.textContent = e;
+          p.style.cssText = `left:${Math.random() * 100}%;animation-duration:${9 + Math.random() * 11}s;animation-delay:${Math.random() * 15}s;font-size:${0.58 + Math.random() * 0.95}rem;`;
+          pe.appendChild(p);
+        }
+      });
+
+      // gold dust
+      const de = document.getElementById("dust");
+      for (let i = 0; i < 36; i++) {
+        const s = document.createElement("div");
+        s.className = "mote";
+        const sz = 2 + Math.random() * 5;
+        s.style.cssText = `left:${Math.random() * 100}%;width:${sz}px;height:${sz}px;--d:${6 + Math.random() * 9}s;--dl:${Math.random() * 12}s;`;
+        de.appendChild(s);
+      }
+    </script>
+  </body>
+</html>
